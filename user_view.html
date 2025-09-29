@@ -1,0 +1,1734 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Pasien - Wallet Digital Kesehatan</title>
+    <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #f8fffe 0%, #f0f9ff 100%);
+            color: #1f2937;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 414px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            position: relative;
+            padding-bottom: 80px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0ea5e9 0%, #06b6d4 100%);
+            padding: 20px 24px 32px;
+            color: white;
+            border-radius: 0 0 24px 24px;
+        }
+
+        .greeting {
+            font-size: 18px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            opacity: 0.95;
+        }
+
+        .wallet-id {
+            background: rgba(255,255,255,0.2);
+            padding: 12px 16px;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .wallet-label {
+            font-size: 12px;
+            opacity: 0.8;
+            margin-bottom: 4px;
+        }
+
+        .wallet-number {
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .main-content {
+            padding: 24px;
+        }
+
+        .summary-card {
+            background: white;
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border: 1px solid #f1f5f9;
+            margin-bottom: 24px;
+        }
+
+        .summary-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 16px;
+        }
+
+        .summary-info {
+            background: #f8fafc;
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .last-visit {
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 8px;
+        }
+
+        .visit-details {
+            font-size: 16px;
+            font-weight: 500;
+            color: #334155;
+        }
+
+        .records-counter {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .counter-circle {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.3);
+        }
+
+        .counter-number {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .counter-label {
+            font-size: 10px;
+            opacity: 0.9;
+            text-align: center;
+        }
+
+        .main-action-btn {
+            background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%);
+            color: white;
+            border: none;
+            padding: 18px 24px;
+            border-radius: 16px;
+            font-size: 16px;
+            font-weight: 600;
+            width: 100%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(20, 184, 166, 0.3);
+        }
+
+        .main-action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(20, 184, 166, 0.4);
+        }
+
+        .notification-section {
+            background: #fef3c7;
+            border: 1px solid #fbbf24;
+            border-radius: 12px;
+            padding: 16px;
+            margin-top: 24px;
+        }
+
+        .notification-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #92400e;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+
+        .notification-icon {
+            width: 16px;
+            height: 16px;
+            margin-right: 8px;
+        }
+
+        .notification-text {
+            font-size: 14px;
+            color: #78350f;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 414px;
+            background: white;
+            border-top: 1px solid #e2e8f0;
+            padding: 12px 0;
+            display: flex;
+            justify-content: space-around;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 8px 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 12px;
+        }
+
+        .nav-item.active {
+            background: #f0f9ff;
+            color: #0ea5e9;
+        }
+
+        .nav-item:not(.active) {
+            color: #64748b;
+        }
+
+        .nav-icon {
+            width: 24px;
+            height: 24px;
+            margin-bottom: 4px;
+        }
+
+        .nav-label {
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .page-header {
+            padding: 24px 0 16px;
+        }
+
+        .page-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1e293b;
+            margin: 0;
+            text-align: center;
+        }
+
+        .timeline-container {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, #e2e8f0, #cbd5e1);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 24px;
+            padding-left: 50px;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -30px;
+            top: 20px;
+            width: 12px;
+            height: 12px;
+            background: #64748b;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .newest-dot {
+            background: #10b981;
+            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+        }
+
+        .timeline-card {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border: 1px solid #f1f5f9;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item.newest .timeline-card {
+            background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
+            border-color: #bbf7d0;
+        }
+
+        .timeline-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+
+        .card-date {
+            font-size: 14px;
+            font-weight: 600;
+            color: #0ea5e9;
+            margin-bottom: 8px;
+        }
+
+        .card-institution {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 8px;
+        }
+
+        .card-diagnosis {
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .detail-btn, .qr-btn {
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .detail-btn {
+            background: #f1f5f9;
+            color: #475569;
+        }
+
+        .detail-btn:hover {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        .qr-btn {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .qr-btn:hover {
+            background: #fde68a;
+            color: #78350f;
+        }
+
+        .page-subtitle {
+            font-size: 16px;
+            color: #64748b;
+            text-align: center;
+            margin: 8px 0 24px;
+            line-height: 1.5;
+        }
+
+        .access-cards {
+            margin-bottom: 32px;
+        }
+
+        .access-card {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border: 1px solid #f1f5f9;
+            transition: all 0.3s ease;
+        }
+
+        .access-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+
+        .access-card.emergency {
+            border-color: #fca5a5;
+            background: linear-gradient(135deg, #fef2f2 0%, #fff5f5 100%);
+        }
+
+        .access-card.pending {
+            border-color: #fbbf24;
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+        }
+
+        .access-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .institution-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1e293b;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .access-status {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .emergency-status {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .inactive-status {
+            background: #f1f5f9;
+            color: #64748b;
+        }
+
+        .pending-status {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        .access-info {
+            margin-bottom: 16px;
+        }
+
+        .access-detail {
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 4px;
+        }
+
+        .access-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .revoke-btn, .grant-btn, .approve-btn, .reject-btn, .detail-access-btn {
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .revoke-btn {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .revoke-btn:hover {
+            background: #fecaca;
+            color: #b91c1c;
+        }
+
+        .grant-btn {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+
+        .grant-btn:hover {
+            background: #bbf7d0;
+            color: #15803d;
+        }
+
+        .approve-btn {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+
+        .approve-btn:hover {
+            background: #bbf7d0;
+            color: #15803d;
+        }
+
+        .reject-btn {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .reject-btn:hover {
+            background: #fecaca;
+            color: #b91c1c;
+        }
+
+        .detail-access-btn {
+            background: #f1f5f9;
+            color: #475569;
+        }
+
+        .detail-access-btn:hover {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        .settings-section {
+            margin-top: 32px;
+        }
+
+        .settings-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 16px;
+        }
+
+        .setting-card {
+            background: white;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border: 1px solid #f1f5f9;
+        }
+
+        .setting-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .setting-name {
+            font-size: 16px;
+            font-weight: 500;
+            color: #1e293b;
+        }
+
+        .toggle-switch {
+            width: 48px;
+            height: 24px;
+            background: #e2e8f0;
+            border-radius: 12px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-switch.active {
+            background: #10b981;
+        }
+
+        .toggle-slider {
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .toggle-slider.active {
+            transform: translateX(24px);
+        }
+
+        .setting-description {
+            font-size: 14px;
+            color: #64748b;
+            line-height: 1.4;
+        }
+
+        .audit-list {
+            margin-bottom: 32px;
+        }
+
+        .audit-entry {
+            background: white;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border: 1px solid #f1f5f9;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .audit-entry:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .audit-entry.emergency {
+            border-color: #fca5a5;
+            background: linear-gradient(135deg, #fef2f2 0%, #fff5f5 100%);
+        }
+
+        .audit-entry.success {
+            border-color: #86efac;
+            background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
+        }
+
+        .audit-icon {
+            width: 32px;
+            height: 32px;
+            background: #f8fafc;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #64748b;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .audit-entry.emergency .audit-icon {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .audit-entry.success .audit-icon {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+
+        .audit-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .audit-action {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 4px;
+            line-height: 1.3;
+        }
+
+        .audit-entry.success .audit-action {
+            color: #16a34a;
+        }
+
+        .audit-details {
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 6px;
+            line-height: 1.4;
+        }
+
+        .audit-timestamp {
+            font-size: 12px;
+            color: #94a3b8;
+            font-weight: 500;
+        }
+
+        .audit-status {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .emergency-audit {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .success-audit {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+
+        .normal-audit {
+            background: #f1f5f9;
+            color: #64748b;
+        }
+
+        .profile-card {
+            background: white;
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border: 1px solid #f1f5f9;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .profile-avatar {
+            flex-shrink: 0;
+        }
+
+        .avatar-circle {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #0ea5e9 0%, #06b6d4 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .profile-info {
+            flex: 1;
+        }
+
+        .profile-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 4px;
+        }
+
+        .profile-id {
+            font-size: 14px;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .profile-sections {
+            margin-bottom: 32px;
+        }
+
+        .profile-section {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border: 1px solid #f1f5f9;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 16px;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            font-size: 14px;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .info-value {
+            font-size: 14px;
+            color: #1e293b;
+            font-weight: 600;
+            text-align: right;
+        }
+
+        .profile-btn {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #0ea5e9 0%, #06b6d4 100%);
+            color: white;
+        }
+
+        .profile-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 15px rgba(14, 165, 233, 0.3);
+        }
+
+        .profile-btn.secondary {
+            background: #f8fafc;
+            color: #475569;
+            border: 1px solid #e2e8f0;
+        }
+
+        .profile-btn.secondary:hover {
+            background: #f1f5f9;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .profile-btn.danger {
+            background: #fee2e2;
+            color: #dc2626;
+            border: 1px solid #fca5a5;
+        }
+
+        .profile-btn.danger:hover {
+            background: #fecaca;
+            box-shadow: 0 2px 10px rgba(220, 38, 38, 0.2);
+        }
+
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            max-width: 400px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .modal-header {
+            padding: 20px 24px 16px;
+            border-bottom: 1px solid #f1f5f9;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1e293b;
+            margin: 0;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: #64748b;
+            cursor: pointer;
+            padding: 0;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .close-btn:hover {
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .modal-body {
+            padding: 20px 24px 24px;
+        }
+
+        .detail-item {
+            margin-bottom: 16px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .detail-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .detail-label {
+            font-size: 14px;
+            color: #64748b;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .detail-value {
+            font-size: 16px;
+            color: #1e293b;
+            font-weight: 600;
+        }
+
+        .qr-container {
+            text-align: center;
+        }
+
+        .qr-code {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+            padding: 20px;
+            background: #f8fafc;
+            border-radius: 12px;
+        }
+
+        .qr-info {
+            text-align: left;
+        }
+
+        .qr-info p {
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #1e293b;
+        }
+
+        .qr-instruction {
+            font-size: 12px;
+            color: #64748b;
+            font-style: italic;
+            margin-top: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="greeting">Halo, Budi Santoso</div>
+            <div class="wallet-id">
+                <div class="wallet-label">Wallet Digital Kesehatan ID</div>
+                <div class="wallet-number">WDK-2024-8847</div>
+            </div>
+        </div>
+
+        <div class="main-content" id="dashboard-content">
+            <div class="summary-card">
+                <div class="summary-title">Status Kesehatan Anda</div>
+                
+                <div class="summary-info">
+                    <div class="last-visit">Kunjungan Terakhir:</div>
+                    <div class="visit-details">15 Okt 2025 di RSUD Maju Jaya</div>
+                </div>
+
+                <div class="records-counter">
+                    <div class="counter-circle">
+                        <div class="counter-number">12</div>
+                        <div class="counter-label">Catatan<br>Medis</div>
+                    </div>
+                </div>
+
+                <button class="main-action-btn" onclick="navigateToAccess()">
+                    Kelola Izin Akses Data
+                </button>
+            </div>
+
+            <div class="notification-section" onclick="handleNewAccessRequest()" style="cursor: pointer;">
+                <div class="notification-title">
+                    <svg class="notification-icon" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
+                    </svg>
+                    Aktivitas Terbaru
+                </div>
+                <div class="notification-text">
+                    Permintaan Akses Baru dari Klinik Sehat Prima
+                </div>
+                <div style="margin-top: 12px; display: flex; gap: 8px;">
+                    <button class="approve-btn" onclick="event.stopPropagation(); approveNewRequest()" style="padding: 8px 16px; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer; border: none; background: #dcfce7; color: #16a34a;">
+                        Setujui
+                    </button>
+                    <button class="reject-btn" onclick="event.stopPropagation(); rejectNewRequest()" style="padding: 8px 16px; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer; border: none; background: #fee2e2; color: #dc2626;">
+                        Tolak
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content" id="history-content" style="display: none;">
+            <div class="page-header">
+                <h1 class="page-title">Riwayat Medis Lengkap</h1>
+            </div>
+
+            <div class="timeline-container">
+                <div class="timeline-item newest">
+                    <div class="timeline-dot newest-dot"></div>
+                    <div class="timeline-card">
+                        <div class="card-date">15 Oktober 2025</div>
+                        <div class="card-institution">RSUD Maju Jaya</div>
+                        <div class="card-diagnosis">Diagnosis: Angina Pektoris</div>
+                        <div class="card-actions">
+                            <button class="detail-btn" onclick="viewDetail('record-1')">Lihat Detail</button>
+                            <button class="qr-btn" onclick="viewQR('record-1')">QR Resep</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <div class="card-date">28 September 2025</div>
+                        <div class="card-institution">Klinik Sehat Prima</div>
+                        <div class="card-diagnosis">Diagnosis: Hipertensi Ringan</div>
+                        <div class="card-actions">
+                            <button class="detail-btn" onclick="viewDetail('record-2')">Lihat Detail</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <div class="card-date">12 Agustus 2025</div>
+                        <div class="card-institution">RS Harapan Bunda</div>
+                        <div class="card-diagnosis">Diagnosis: Pemeriksaan Rutin</div>
+                        <div class="card-actions">
+                            <button class="detail-btn" onclick="viewDetail('record-3')">Lihat Detail</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <div class="card-date">05 Juli 2025</div>
+                        <div class="card-institution">Puskesmas Cempaka</div>
+                        <div class="card-diagnosis">Diagnosis: Gastritis Akut</div>
+                        <div class="card-actions">
+                            <button class="detail-btn" onclick="viewDetail('record-4')">Lihat Detail</button>
+                            <button class="qr-btn" onclick="viewQR('record-4')">QR Resep</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <div class="card-date">18 Juni 2025</div>
+                        <div class="card-institution">Klinik Medika</div>
+                        <div class="card-diagnosis">Diagnosis: Flu Musiman</div>
+                        <div class="card-actions">
+                            <button class="detail-btn" onclick="viewDetail('record-5')">Lihat Detail</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <div class="card-date">02 Mei 2025</div>
+                        <div class="card-institution">RSUD Maju Jaya</div>
+                        <div class="card-diagnosis">Diagnosis: Vaksinasi COVID-19</div>
+                        <div class="card-actions">
+                            <button class="detail-btn" onclick="viewDetail('record-6')">Lihat Detail</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content" id="access-content" style="display: none;">
+            <div class="page-header">
+                <h1 class="page-title">Kelola Izin Akses</h1>
+                <p class="page-subtitle">Anda mengontrol siapa yang dapat melihat data kesehatan Anda.</p>
+            </div>
+
+            <div class="access-cards">
+                <div class="access-card emergency">
+                    <div class="access-header">
+                        <div class="institution-name">UGD RSUD Harapan Bunda</div>
+                        <div class="access-status emergency-status">Akses Aktif (Darurat)</div>
+                    </div>
+                    <div class="access-info">
+                        <div class="access-detail">Akses diberikan: 15 Okt 2025, 14:30</div>
+                        <div class="access-detail">Berlaku hingga: 16 Okt 2025, 14:30</div>
+                    </div>
+                    <div class="access-actions">
+                        <button class="revoke-btn" onclick="revokeAccess('ugd-harapan')">Cabut Izin</button>
+                        <button class="detail-access-btn" onclick="viewAccessDetail('ugd-harapan')">Lihat Detail Akses</button>
+                    </div>
+                </div>
+
+                <div class="access-card">
+                    <div class="access-header">
+                        <div class="institution-name">Klinik Dr. Ahmad</div>
+                        <div class="access-status inactive-status">Tidak Ada Izin Aktif</div>
+                    </div>
+                    <div class="access-info">
+                        <div class="access-detail">Terakhir mengakses: 28 Sep 2025</div>
+                        <div class="access-detail">Status: Izin telah berakhir</div>
+                    </div>
+                    <div class="access-actions">
+                        <button class="grant-btn" onclick="grantTemporaryAccess('klinik-ahmad')">Berikan Izin Sementara</button>
+                    </div>
+                </div>
+
+                <div class="access-card pending">
+                    <div class="access-header">
+                        <div class="institution-name">Laboratorium Kimia Farma</div>
+                        <div class="access-status pending-status">Menunggu Persetujuan</div>
+                    </div>
+                    <div class="access-info">
+                        <div class="access-detail">Permintaan akses: 14 Okt 2025, 09:15</div>
+                        <div class="access-detail">Tujuan: Hasil pemeriksaan lab</div>
+                    </div>
+                    <div class="access-actions">
+                        <button class="approve-btn" onclick="approveAccess('lab-kimiafarma')">Setujui</button>
+                        <button class="reject-btn" onclick="rejectAccess('lab-kimiafarma')">Tolak</button>
+                    </div>
+                </div>
+
+                <div class="access-card">
+                    <div class="access-header">
+                        <div class="institution-name">Apotek Sehat Sentosa</div>
+                        <div class="access-status inactive-status">Tidak Ada Izin Aktif</div>
+                    </div>
+                    <div class="access-info">
+                        <div class="access-detail">Belum pernah mengakses data</div>
+                        <div class="access-detail">Status: Tidak ada riwayat akses</div>
+                    </div>
+                    <div class="access-actions">
+                        <button class="grant-btn" onclick="grantTemporaryAccess('apotek-sehat')">Berikan Izin Sementara</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h3 class="settings-title">Pengaturan Izin</h3>
+                
+                <div class="setting-card">
+                    <div class="setting-header">
+                        <div class="setting-name">Izinkan Akses Darurat Otomatis</div>
+                        <div class="toggle-switch" onclick="toggleEmergencyAccess()">
+                            <div class="toggle-slider active"></div>
+                        </div>
+                    </div>
+                    <div class="setting-description">
+                        Rumah sakit dapat mengakses data Anda secara otomatis dalam situasi darurat medis.
+                    </div>
+                </div>
+
+                <div class="setting-card">
+                    <div class="setting-header">
+                        <div class="setting-name">Notifikasi Akses Data</div>
+                        <div class="toggle-switch" onclick="toggleNotifications()">
+                            <div class="toggle-slider active"></div>
+                        </div>
+                    </div>
+                    <div class="setting-description">
+                        Terima notifikasi setiap kali ada yang mengakses data kesehatan Anda.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content" id="audit-content" style="display: none;">
+            <div class="page-header">
+                <h1 class="page-title">Log Aktivitas Data</h1>
+                <p class="page-subtitle">Semua aktivitas data Anda tercatat. Blockchain menjamin tidak ada akses tersembunyi.</p>
+            </div>
+
+            <div class="audit-list">
+                <div class="audit-entry emergency">
+                    <div class="audit-icon">
+                        <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                    <div class="audit-content">
+                        <div class="audit-action">Akses Data Darurat (Alergi)</div>
+                        <div class="audit-details">oleh Dr. Sinta P. dari RS Medika Utama</div>
+                        <div class="audit-timestamp">15 Oktober 2025, 21:15 WIB</div>
+                    </div>
+                    <div class="audit-status emergency-audit">Darurat</div>
+                </div>
+
+                <div class="audit-entry success">
+                    <div class="audit-icon">
+                        <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 616 0z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                    <div class="audit-content">
+                        <div class="audit-action">Data Baru Dicatat</div>
+                        <div class="audit-details">Diagnosis: Angina Pektoris</div>
+                        <div class="audit-timestamp">15 Oktober 2025, 19:30 WIB</div>
+                    </div>
+                    <div class="audit-status success-audit">Berhasil</div>
+                </div>
+
+                <div class="audit-entry">
+                    <div class="audit-icon">
+                        <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 616 0z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                    <div class="audit-content">
+                        <div class="audit-action">Akses Data Medis</div>
+                        <div class="audit-details">oleh Dr. Budi S. dari RSUD Maju Jaya</div>
+                        <div class="audit-timestamp">15 Oktober 2025, 14:30 WIB</div>
+                    </div>
+                    <div class="audit-status normal-audit">Normal</div>
+                </div>
+
+                <div class="audit-entry">
+                    <div class="audit-icon">
+                        <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 616 0z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                    <div class="audit-content">
+                        <div class="audit-action">Izin Akses Diberikan</div>
+                        <div class="audit-details">kepada UGD RSUD Harapan Bunda</div>
+                        <div class="audit-timestamp">15 Oktober 2025, 14:30 WIB</div>
+                    </div>
+                    <div class="audit-status normal-audit">Normal</div>
+                </div>
+
+                <div class="audit-entry success">
+                    <div class="audit-icon">
+                        <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 616 0z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                    <div class="audit-content">
+                        <div class="audit-action">Resep Digital Dibuat</div>
+                        <div class="audit-details">oleh Dr. Budi S. dari RSUD Maju Jaya</div>
+                        <div class="audit-timestamp">15 Oktober 2025, 14:25 WIB</div>
+                    </div>
+                    <div class="audit-status success-audit">Berhasil</div>
+                </div>
+
+                <div class="audit-entry">
+                    <div class="audit-icon">
+                        <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 616 0z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                    <div class="audit-content">
+                        <div class="audit-action">Akses Data Medis</div>
+                        <div class="audit-details">oleh Dr. Ahmad dari Klinik Sehat Prima</div>
+                        <div class="audit-timestamp">28 September 2025, 10:15 WIB</div>
+                    </div>
+                    <div class="audit-status normal-audit">Normal</div>
+                </div>
+
+                <div class="audit-entry success">
+                    <div class="audit-icon">
+                        <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 616 0z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                    <div class="audit-content">
+                        <div class="audit-action">Data Baru Dicatat</div>
+                        <div class="audit-details">Diagnosis: Hipertensi Ringan</div>
+                        <div class="audit-timestamp">28 September 2025, 10:00 WIB</div>
+                    </div>
+                    <div class="audit-status success-audit">Berhasil</div>
+                </div>
+
+                <div class="audit-entry">
+                    <div class="audit-icon">
+                        <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 616 0z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                    <div class="audit-content">
+                        <div class="audit-action">Izin Akses Diberikan</div>
+                        <div class="audit-details">kepada Klinik Sehat Prima</div>
+                        <div class="audit-timestamp">28 September 2025, 09:45 WIB</div>
+                    </div>
+                    <div class="audit-status normal-audit">Normal</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content" id="profile-content" style="display: none;">
+            <div class="page-header">
+                <h1 class="page-title">Profil Saya</h1>
+                <p class="page-subtitle">Kelola informasi pribadi dan pengaturan akun Anda.</p>
+            </div>
+
+            <div class="profile-card">
+                <div class="profile-avatar">
+                    <div class="avatar-circle">
+                        <svg width="48" height="48" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="profile-info">
+                    <div class="profile-name">Budi Santoso</div>
+                    <div class="profile-id">WDK-2024-8847</div>
+                </div>
+            </div>
+
+            <div class="profile-sections">
+                <div class="profile-section">
+                    <h3 class="section-title">Informasi Pribadi</h3>
+                    <div class="info-item">
+                        <div class="info-label">Nama Lengkap</div>
+                        <div class="info-value">Budi Santoso</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Tanggal Lahir</div>
+                        <div class="info-value">15 Januari 1985</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Nomor Telepon</div>
+                        <div class="info-value">+62 812-3456-7890</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Email</div>
+                        <div class="info-value">budi.santoso@email.com</div>
+                    </div>
+                </div>
+
+                <div class="profile-section">
+                    <h3 class="section-title">Informasi Medis</h3>
+                    <div class="info-item">
+                        <div class="info-label">Golongan Darah</div>
+                        <div class="info-value">O+</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Alergi</div>
+                        <div class="info-value">Penisilin, Kacang</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Kontak Darurat</div>
+                        <div class="info-value">Siti Santoso (+62 813-9876-5432)</div>
+                    </div>
+                </div>
+
+                <div class="profile-section">
+                    <h3 class="section-title">Pengaturan</h3>
+                    <button class="profile-btn" onclick="editProfile()">Edit Profil</button>
+                    <button class="profile-btn secondary" onclick="changePassword()">Ubah Password</button>
+                    <button class="profile-btn secondary" onclick="exportData()">Ekspor Data</button>
+                    <button class="profile-btn danger" onclick="logout()">Keluar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal untuk Detail Rekam Medis -->
+        <div id="detailModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title">Detail Rekam Medis</h3>
+                    <button class="close-btn" onclick="closeModal('detailModal')">&times;</button>
+                </div>
+                <div class="modal-body" id="modalBody">
+                    <!-- Content will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal untuk QR Code -->
+        <div id="qrModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title">QR Code Resep</h3>
+                    <button class="close-btn" onclick="closeModal('qrModal')">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="qr-container">
+                        <div class="qr-code">
+                            <svg width="200" height="200" viewBox="0 0 200 200" fill="none">
+                                <!-- QR Code Pattern -->
+                                <rect width="200" height="200" fill="white"/>
+                                <rect x="0" y="0" width="60" height="60" fill="black"/>
+                                <rect x="10" y="10" width="40" height="40" fill="white"/>
+                                <rect x="20" y="20" width="20" height="20" fill="black"/>
+                                
+                                <rect x="140" y="0" width="60" height="60" fill="black"/>
+                                <rect x="150" y="10" width="40" height="40" fill="white"/>
+                                <rect x="160" y="20" width="20" height="20" fill="black"/>
+                                
+                                <rect x="0" y="140" width="60" height="60" fill="black"/>
+                                <rect x="10" y="150" width="40" height="40" fill="white"/>
+                                <rect x="20" y="160" width="20" height="20" fill="black"/>
+                                
+                                <!-- Data pattern -->
+                                <rect x="80" y="20" width="10" height="10" fill="black"/>
+                                <rect x="100" y="20" width="10" height="10" fill="black"/>
+                                <rect x="120" y="20" width="10" height="10" fill="black"/>
+                                <rect x="80" y="40" width="10" height="10" fill="black"/>
+                                <rect x="120" y="40" width="10" height="10" fill="black"/>
+                                <rect x="90" y="60" width="10" height="10" fill="black"/>
+                                <rect x="110" y="60" width="10" height="10" fill="black"/>
+                                <rect x="80" y="80" width="10" height="10" fill="black"/>
+                                <rect x="100" y="80" width="10" height="10" fill="black"/>
+                                <rect x="120" y="80" width="10" height="10" fill="black"/>
+                                <rect x="90" y="100" width="10" height="10" fill="black"/>
+                                <rect x="110" y="100" width="10" height="10" fill="black"/>
+                                <rect x="80" y="120" width="10" height="10" fill="black"/>
+                                <rect x="100" y="120" width="10" height="10" fill="black"/>
+                                <rect x="120" y="120" width="10" height="10" fill="black"/>
+                                <rect x="140" y="80" width="10" height="10" fill="black"/>
+                                <rect x="160" y="80" width="10" height="10" fill="black"/>
+                                <rect x="180" y="80" width="10" height="10" fill="black"/>
+                                <rect x="140" y="100" width="10" height="10" fill="black"/>
+                                <rect x="180" y="100" width="10" height="10" fill="black"/>
+                                <rect x="150" y="120" width="10" height="10" fill="black"/>
+                                <rect x="170" y="120" width="10" height="10" fill="black"/>
+                                <rect x="140" y="140" width="10" height="10" fill="black"/>
+                                <rect x="160" y="140" width="10" height="10" fill="black"/>
+                                <rect x="180" y="140" width="10" height="10" fill="black"/>
+                                <rect x="150" y="160" width="10" height="10" fill="black"/>
+                                <rect x="170" y="160" width="10" height="10" fill="black"/>
+                                <rect x="140" y="180" width="10" height="10" fill="black"/>
+                                <rect x="160" y="180" width="10" height="10" fill="black"/>
+                                <rect x="180" y="180" width="10" height="10" fill="black"/>
+                            </svg>
+                        </div>
+                        <div class="qr-info">
+                            <p><strong>Resep ID:</strong> <span id="qrRecipeId">RX-2025-001</span></p>
+                            <p><strong>Berlaku hingga:</strong> <span id="qrExpiry">22 Oktober 2025</span></p>
+                            <p class="qr-instruction">Tunjukkan QR code ini ke apotek untuk menebus resep</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bottom-nav">
+            <div class="nav-item active" onclick="navigateToHome()">
+                <svg class="nav-icon" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/>
+                </svg>
+                <div class="nav-label">Beranda</div>
+            </div>
+            
+            <div class="nav-item" onclick="navigateToHistory()">
+                <svg class="nav-icon" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"/>
+                </svg>
+                <div class="nav-label">Riwayat</div>
+            </div>
+            
+            <div class="nav-item" onclick="navigateToAccess()">
+                <svg class="nav-icon" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 616 0z" clip-rule="evenodd"/>
+                </svg>
+                <div class="nav-label">Akses</div>
+            </div>
+            
+            <div class="nav-item" onclick="navigateToAudit()">
+                <svg class="nav-icon" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M3 3a1 1 0 000 2v8a2 2 0 002 2h2.586l-1.293 1.293a1 1 0 101.414 1.414L10 15.414l2.293 2.293a1 1 0 001.414-1.414L12.414 15H15a2 2 0 002-2V5a1 1 0 100-2H3zm11.707 4.707a1 1 0 00-1.414-1.414L10 9.586 8.707 8.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                </svg>
+                <div class="nav-label">Audit</div>
+            </div>
+            
+            <div class="nav-item" onclick="navigateToProfile()">
+                <svg class="nav-icon" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
+                </svg>
+                <div class="nav-label">Profil</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Medical records data
+        const medicalRecords = {
+            'record-1': {
+                date: '15 Oktober 2025',
+                institution: 'RSUD Maju Jaya',
+                doctor: 'Dr. Budi Santoso, Sp.JP',
+                diagnosis: 'Angina Pektoris',
+                symptoms: 'Nyeri dada, sesak napas saat beraktivitas',
+                treatment: 'Isosorbide dinitrate 5mg 3x1, Atorvastatin 20mg 1x1',
+                notes: 'Pasien disarankan kontrol rutin setiap 2 minggu',
+                prescription: 'RX-2025-001'
+            },
+            'record-2': {
+                date: '28 September 2025',
+                institution: 'Klinik Sehat Prima',
+                doctor: 'Dr. Ahmad Wijaya, Sp.PD',
+                diagnosis: 'Hipertensi Ringan',
+                symptoms: 'Sakit kepala, pusing',
+                treatment: 'Amlodipine 5mg 1x1, Diet rendah garam',
+                notes: 'Tekanan darah 150/90 mmHg, perlu monitoring',
+                prescription: null
+            },
+            'record-3': {
+                date: '12 Agustus 2025',
+                institution: 'RS Harapan Bunda',
+                doctor: 'Dr. Sari Indah, Sp.PD',
+                diagnosis: 'Pemeriksaan Rutin',
+                symptoms: 'Tidak ada keluhan',
+                treatment: 'Vitamin D3 1000IU 1x1',
+                notes: 'Kondisi kesehatan baik, lanjutkan pola hidup sehat',
+                prescription: null
+            }
+        };
+
+        function handleNewAccessRequest() {
+            navigateToAccess();
+        }
+
+        function approveNewRequest() {
+            alert('Permintaan akses dari Klinik Sehat Prima telah disetujui!');
+            // Hide notification after approval
+            document.querySelector('.notification-section').style.display = 'none';
+        }
+
+        function rejectNewRequest() {
+            alert('Permintaan akses dari Klinik Sehat Prima telah ditolak!');
+            // Hide notification after rejection
+            document.querySelector('.notification-section').style.display = 'none';
+        }
+
+        function navigateToHome() {
+            hideAllPages();
+            document.getElementById('dashboard-content').style.display = 'block';
+            updateActiveNav(0);
+        }
+
+        function navigateToHistory() {
+            hideAllPages();
+            document.getElementById('history-content').style.display = 'block';
+            updateActiveNav(1);
+        }
+
+        function navigateToAccess() {
+            hideAllPages();
+            document.getElementById('access-content').style.display = 'block';
+            updateActiveNav(2);
+        }
+
+        function navigateToAudit() {
+            hideAllPages();
+            document.getElementById('audit-content').style.display = 'block';
+            updateActiveNav(3);
+        }
+
+        function navigateToProfile() {
+            hideAllPages();
+            document.getElementById('profile-content').style.display = 'block';
+            updateActiveNav(4);
+        }
+
+        function hideAllPages() {
+            document.getElementById('dashboard-content').style.display = 'none';
+            document.getElementById('history-content').style.display = 'none';
+            document.getElementById('access-content').style.display = 'none';
+            document.getElementById('audit-content').style.display = 'none';
+            document.getElementById('profile-content').style.display = 'none';
+        }
+
+        function updateActiveNav(activeIndex) {
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach((item, index) => {
+                if (index === activeIndex) {
+                    item.classList.add('active');
+                } else {
+                    item.classList.remove('active');
+                }
+            });
+        }
+
+        function viewDetail(recordId) {
+            const record = medicalRecords[recordId];
+            if (!record) {
+                alert('Data rekam medis tidak ditemukan');
+                return;
+            }
+
+            const modalBody = document.getElementById('modalBody');
+            modalBody.innerHTML = `
+                <div class="detail-item">
+                    <div class="detail-label">Tanggal Kunjungan</div>
+                    <div class="detail-value">${record.date}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Rumah Sakit/Klinik</div>
+                    <div class="detail-value">${record.institution}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Dokter</div>
+                    <div class="detail-value">${record.doctor}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Diagnosis</div>
+                    <div class="detail-value">${record.diagnosis}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Keluhan</div>
+                    <div class="detail-value">${record.symptoms}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Pengobatan</div>
+                    <div class="detail-value">${record.treatment}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Catatan Dokter</div>
+                    <div class="detail-value">${record.notes}</div>
+                </div>
+            `;
+
+            document.getElementById('detailModal').style.display = 'flex';
+        }
+
+        function viewQR(recordId) {
+            const record = medicalRecords[recordId];
+            if (!record || !record.prescription) {
+                alert('Tidak ada resep digital untuk rekam medis ini');
+                return;
+            }
+
+            document.getElementById('qrRecipeId').textContent = record.prescription;
+            
+            // Calculate expiry date (7 days from record date)
+            const recordDate = new Date(record.date);
+            const expiryDate = new Date(recordDate);
+            expiryDate.setDate(recordDate.getDate() + 7);
+            
+            document.getElementById('qrExpiry').textContent = expiryDate.toLocaleDateString('id-ID', {
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+            });
+
+            document.getElementById('qrModal').style.display = 'flex';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const detailModal = document.getElementById('detailModal');
+            const qrModal = document.getElementById('qrModal');
+            
+            if (event.target === detailModal) {
+                detailModal.style.display = 'none';
+            }
+            if (event.target === qrModal) {
+                qrModal.style.display = 'none';
+            }
+        }
+
+        function revokeAccess(institutionId) {
+            if (confirm('Apakah Anda yakin ingin mencabut izin akses?')) {
+                alert(`Izin akses untuk ${institutionId} telah dicabut`);
+            }
+        }
+
+        function viewAccessDetail(institutionId) {
+            alert(`Menampilkan detail akses untuk ${institutionId}...`);
+        }
+
+        function grantTemporaryAccess(institutionId) {
+            if (confirm('Berikan izin akses sementara selama 24 jam?')) {
+                alert(`Izin sementara telah diberikan kepada ${institutionId}`);
+            }
+        }
+
+        function approveAccess(institutionId) {
+            if (confirm('Setujui permintaan akses ini?')) {
+                alert(`Permintaan akses dari ${institutionId} telah disetujui`);
+            }
+        }
+
+        function rejectAccess(institutionId) {
+            if (confirm('Tolak permintaan akses ini?')) {
+                alert(`Permintaan akses dari ${institutionId} telah ditolak`);
+            }
+        }
+
+        function toggleEmergencyAccess() {
+            const toggle = document.querySelector('.toggle-switch');
+            const slider = document.querySelector('.toggle-slider');
+            
+            if (toggle.classList.contains('active')) {
+                toggle.classList.remove('active');
+                slider.classList.remove('active');
+                alert('Akses darurat otomatis dinonaktifkan');
+            } else {
+                toggle.classList.add('active');
+                slider.classList.add('active');
+                alert('Akses darurat otomatis diaktifkan');
+            }
+        }
+
+        function toggleNotifications() {
+            const toggles = document.querySelectorAll('.toggle-switch');
+            const sliders = document.querySelectorAll('.toggle-slider');
+            const notificationToggle = toggles[1];
+            const notificationSlider = sliders[1];
+            
+            if (notificationToggle.classList.contains('active')) {
+                notificationToggle.classList.remove('active');
+                notificationSlider.classList.remove('active');
+                alert('Notifikasi akses data dinonaktifkan');
+            } else {
+                notificationToggle.classList.add('active');
+                notificationSlider.classList.add('active');
+                alert('Notifikasi akses data diaktifkan');
+            }
+        }
+
+        // Profile functions
+        function editProfile() {
+            alert('Fitur edit profil akan segera tersedia');
+        }
+
+        function changePassword() {
+            alert('Fitur ubah password akan segera tersedia');
+        }
+
+        function exportData() {
+            if (confirm('Ekspor semua data kesehatan Anda ke file PDF?')) {
+                alert('Data kesehatan Anda sedang disiapkan untuk diunduh...');
+            }
+        }
+
+        function logout() {
+            if (confirm('Apakah Anda yakin ingin keluar dari aplikasi?')) {
+                alert('Anda telah keluar dari aplikasi. Terima kasih!');
+            }
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'986bf74bd04afd9b',t:'MTc1OTE1Mzk5OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
