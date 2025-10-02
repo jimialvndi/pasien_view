@@ -929,6 +929,253 @@
             font-style: italic;
             margin-top: 12px;
         }
+
+        .ai-insights-card {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border: 1px solid #0ea5e9;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 20px rgba(14, 165, 233, 0.1);
+        }
+
+        .ai-insights-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .ai-icon {
+            width: 24px;
+            height: 24px;
+            color: #0ea5e9;
+            margin-right: 12px;
+        }
+
+        .ai-insights-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #0c4a6e;
+        }
+
+        .ai-insight-text {
+            font-size: 14px;
+            color: #0c4a6e;
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+
+        .ai-analysis-btn {
+            background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .ai-analysis-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(14, 165, 233, 0.3);
+        }
+
+        .privacy-banner {
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            border: 1px solid #22c55e;
+            border-radius: 12px;
+            padding: 12px 16px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .privacy-icon {
+            width: 16px;
+            height: 16px;
+            color: #16a34a;
+            flex-shrink: 0;
+        }
+
+        .privacy-text {
+            font-size: 12px;
+            color: #15803d;
+            font-weight: 500;
+        }
+
+        .risk-prediction-card {
+            background: white;
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border: 1px solid #f1f5f9;
+            margin-bottom: 24px;
+        }
+
+        .risk-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 16px;
+        }
+
+        .risk-score {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+
+        .risk-percentage {
+            font-size: 24px;
+            font-weight: 700;
+            color: #16a34a;
+            margin-bottom: 4px;
+        }
+
+        .risk-category {
+            font-size: 14px;
+            color: #15803d;
+            font-weight: 500;
+        }
+
+        .risk-recommendation {
+            font-size: 14px;
+            color: #64748b;
+            line-height: 1.5;
+            padding: 16px;
+            background: #f8fafc;
+            border-radius: 12px;
+            border-left: 4px solid #0ea5e9;
+        }
+
+        .chatbot-container {
+            background: white;
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border: 1px solid #f1f5f9;
+            margin-bottom: 24px;
+        }
+
+        .chatbot-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 16px;
+        }
+
+        .chat-messages {
+            min-height: 200px;
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: 16px;
+            padding: 16px;
+            background: #f8fafc;
+            border-radius: 12px;
+        }
+
+        .chat-message {
+            margin-bottom: 16px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .chat-message.ai {
+            flex-direction: row;
+        }
+
+        .chat-message.user {
+            flex-direction: row-reverse;
+        }
+
+        .message-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .ai-avatar {
+            background: linear-gradient(135deg, #0ea5e9 0%, #06b6d4 100%);
+            color: white;
+        }
+
+        .user-avatar {
+            background: linear-gradient(135deg, #64748b 0%, #475569 100%);
+            color: white;
+        }
+
+        .message-bubble {
+            max-width: 80%;
+            padding: 12px 16px;
+            border-radius: 16px;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .ai-bubble {
+            background: white;
+            border: 1px solid #e2e8f0;
+            color: #1e293b;
+        }
+
+        .user-bubble {
+            background: linear-gradient(135deg, #0ea5e9 0%, #06b6d4 100%);
+            color: white;
+        }
+
+        .chat-input-container {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .chat-input:focus {
+            border-color: #0ea5e9;
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+        }
+
+        .send-btn {
+            background: linear-gradient(135deg, #0ea5e9 0%, #06b6d4 100%);
+            color: white;
+            border: none;
+            padding: 12px 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .send-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 15px rgba(14, 165, 233, 0.3);
+        }
+
+        .chat-disclaimer {
+            font-size: 12px;
+            color: #64748b;
+            font-style: italic;
+            text-align: center;
+        }
     </style>
 </head>
 <body>
@@ -959,6 +1206,21 @@
 
                 <button class="main-action-btn" onclick="navigateToAccess()">
                     Kelola Izin Akses Data
+                </button>
+            </div>
+
+            <div class="ai-insights-card">
+                <div class="ai-insights-header">
+                    <svg class="ai-icon" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    <div class="ai-insights-title">AI Wawasan Kesehatan Anda</div>
+                </div>
+                <div class="ai-insight-text">
+                    Risiko Gula Darah Anda (Diabetes) Saat Ini: <strong>Rendah</strong>, namun disarankan untuk check-up rutin.
+                </div>
+                <button class="ai-analysis-btn" onclick="navigateToAI()">
+                    Lihat Analisis Lengkap
                 </button>
             </div>
 
@@ -1281,6 +1543,73 @@
             </div>
         </div>
 
+        <div class="main-content" id="ai-content" style="display: none;">
+            <div class="page-header">
+                <h1 class="page-title">Wawasan Kesehatan Cerdas</h1>
+            </div>
+
+            <div class="privacy-banner">
+                <svg class="privacy-icon" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/>
+                </svg>
+                <div class="privacy-text">Privasi Terjamin: Analisis dilakukan di perangkat Anda.</div>
+            </div>
+
+            <div class="risk-prediction-card">
+                <h3 class="risk-title">Prediksi Risiko Pribadi</h3>
+                
+                <div class="risk-score">
+                    <div class="risk-percentage">8%</div>
+                    <div class="risk-category">Risiko Penyakit Jantung (Kategori Rendah)</div>
+                </div>
+
+                <div class="risk-recommendation">
+                    Sistem merekomendasikan peningkatan aktivitas fisik. Berdasarkan riwayat medis Anda, olahraga ringan 30 menit sehari dapat menurunkan risiko hingga 3%.
+                </div>
+            </div>
+
+            <div class="chatbot-container">
+                <h3 class="chatbot-title">Tanya AI Kesehatan</h3>
+                
+                <div class="chat-messages" id="chatMessages">
+                    <div class="chat-message ai">
+                        <div class="message-avatar ai-avatar">
+                            <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <div class="message-bubble ai-bubble">
+                            Halo! Saya AI Kesehatan Anda. Tanyakan tentang riwayat medis, jadwal vaksin, atau rekomendasi kesehatan berdasarkan data Anda.
+                        </div>
+                    </div>
+                    
+                    <div class="chat-message ai">
+                        <div class="message-avatar ai-avatar">
+                            <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <div class="message-bubble ai-bubble">
+                            Berdasarkan catatan Anda, terakhir kali vaksin Tetanus Anda adalah pada 10/10/2023. Booster disarankan pada akhir 2025.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-input-container">
+                    <input type="text" class="chat-input" id="chatInput" placeholder="Tanyakan tentang riwayat alergi atau jadwal vaksin Anda..." onkeypress="handleChatKeyPress(event)">
+                    <button class="send-btn" onclick="sendChatMessage()">
+                        <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="chat-disclaimer">
+                    Bukan pengganti nasihat dokter. Konsultasikan dengan tenaga medis untuk diagnosis yang akurat.
+                </div>
+            </div>
+        </div>
+
         <div class="main-content" id="profile-content" style="display: none;">
             <div class="page-header">
                 <h1 class="page-title">Profil Saya</h1>
@@ -1444,18 +1773,18 @@
                 <div class="nav-label">Riwayat</div>
             </div>
             
+            <div class="nav-item" onclick="navigateToAI()">
+                <svg class="nav-icon" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                <div class="nav-label">Wawasan AI</div>
+            </div>
+            
             <div class="nav-item" onclick="navigateToAccess()">
                 <svg class="nav-icon" fill="currentColor" viewBox="0 0 20 20">
                     <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 616 0z" clip-rule="evenodd"/>
                 </svg>
                 <div class="nav-label">Akses</div>
-            </div>
-            
-            <div class="nav-item" onclick="navigateToAudit()">
-                <svg class="nav-icon" fill="currentColor" viewBox="0 0 20 20">
-                    <path fill-rule="evenodd" d="M3 3a1 1 0 000 2v8a2 2 0 002 2h2.586l-1.293 1.293a1 1 0 101.414 1.414L10 15.414l2.293 2.293a1 1 0 001.414-1.414L12.414 15H15a2 2 0 002-2V5a1 1 0 100-2H3zm11.707 4.707a1 1 0 00-1.414-1.414L10 9.586 8.707 8.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
-                </svg>
-                <div class="nav-label">Audit</div>
             </div>
             
             <div class="nav-item" onclick="navigateToProfile()">
@@ -1530,15 +1859,21 @@
             updateActiveNav(1);
         }
 
-        function navigateToAccess() {
-            hideAllPages();
-            document.getElementById('access-content').style.display = 'block';
-            updateActiveNav(2);
-        }
-
         function navigateToAudit() {
             hideAllPages();
             document.getElementById('audit-content').style.display = 'block';
+            updateActiveNav(3);
+        }
+
+        function navigateToAI() {
+            hideAllPages();
+            document.getElementById('ai-content').style.display = 'block';
+            updateActiveNav(2);
+        }
+
+        function navigateToAccess() {
+            hideAllPages();
+            document.getElementById('access-content').style.display = 'block';
             updateActiveNav(3);
         }
 
@@ -1551,6 +1886,7 @@
         function hideAllPages() {
             document.getElementById('dashboard-content').style.display = 'none';
             document.getElementById('history-content').style.display = 'none';
+            document.getElementById('ai-content').style.display = 'none';
             document.getElementById('access-content').style.display = 'none';
             document.getElementById('audit-content').style.display = 'none';
             document.getElementById('profile-content').style.display = 'none';
@@ -1729,6 +2065,79 @@
                 alert('Anda telah keluar dari aplikasi. Terima kasih!');
             }
         }
+
+        // AI Chatbot functionality
+        const aiResponses = {
+            'alergi': 'Berdasarkan profil Anda, Anda memiliki alergi terhadap Penisilin dan Kacang. Selalu informasikan hal ini kepada dokter sebelum mendapat pengobatan.',
+            'vaksin': 'Jadwal vaksin Anda: Tetanus terakhir 10/10/2023 (booster direkomendasikan akhir 2025), COVID-19 booster terakhir 15/03/2024.',
+            'obat': 'Obat yang sedang Anda konsumsi: Isosorbide dinitrate 5mg 3x1, Atorvastatin 20mg 1x1. Jangan lupa minum obat sesuai jadwal.',
+            'tekanan darah': 'Tekanan darah terakhir: 150/90 mmHg (28 Sep 2025). Ini termasuk hipertensi ringan. Lanjutkan pengobatan dan kontrol rutin.',
+            'jantung': 'Berdasarkan diagnosis terakhir (Angina Pektoris), Anda disarankan kontrol rutin setiap 2 minggu dan hindari aktivitas berat.',
+            'default': 'Maaf, saya tidak memahami pertanyaan Anda. Coba tanyakan tentang alergi, vaksin, obat, tekanan darah, atau kondisi jantung Anda.'
+        };
+
+        function sendChatMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+
+            // Add user message
+            addChatMessage(message, 'user');
+            
+            // Clear input
+            input.value = '';
+
+            // Generate AI response
+            setTimeout(() => {
+                const response = generateAIResponse(message);
+                addChatMessage(response, 'ai');
+            }, 1000);
+        }
+
+        function handleChatKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendChatMessage();
+            }
+        }
+
+        function addChatMessage(message, sender) {
+            const chatMessages = document.getElementById('chatMessages');
+            
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `chat-message ${sender}`;
+            
+            const avatarDiv = document.createElement('div');
+            avatarDiv.className = `message-avatar ${sender}-avatar`;
+            
+            if (sender === 'ai') {
+                avatarDiv.innerHTML = '<svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>';
+            } else {
+                avatarDiv.innerHTML = '<svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/></svg>';
+            }
+            
+            const bubbleDiv = document.createElement('div');
+            bubbleDiv.className = `message-bubble ${sender}-bubble`;
+            bubbleDiv.textContent = message;
+            
+            messageDiv.appendChild(avatarDiv);
+            messageDiv.appendChild(bubbleDiv);
+            
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function generateAIResponse(message) {
+            const lowerMessage = message.toLowerCase();
+            
+            for (const keyword in aiResponses) {
+                if (lowerMessage.includes(keyword)) {
+                    return aiResponses[keyword];
+                }
+            }
+            
+            return aiResponses['default'];
+        }
     </script>
-<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'986bf74bd04afd9b',t:'MTc1OTE1Mzk5OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'988548c72340d176',t:'MTc1OTQxOTQ4MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
