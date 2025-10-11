@@ -366,7 +366,7 @@
             margin-bottom: 16px;
             box-shadow: 0 4px 20px rgba(0,0,0,0.08);
             border: 1px solid #f1f5f9;
-            transition: all 0.3s ease;
+            transition: all 0.3s ease, transform 0.2s ease;
         }
 
         .access-card:hover {
@@ -581,7 +581,7 @@
             padding: 16px;
             margin-bottom: 12px;
             box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-            border: 1px solid #f1f5f9;
+            border-left: 4px solid #16a34a;
             display: flex;
             align-items: flex-start;
             gap: 12px;
@@ -594,12 +594,12 @@
         }
 
         .audit-entry.emergency {
-            border-color: #fca5a5;
+            border-left-color: #dc2626;
             background: linear-gradient(135deg, #fef2f2 0%, #fff5f5 100%);
         }
 
         .audit-entry.success {
-            border-color: #86efac;
+            border-left-color: #16a34a;
             background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
         }
 
@@ -665,6 +665,9 @@
             letter-spacing: 0.5px;
             flex-shrink: 0;
             margin-top: 2px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
         }
 
         .emergency-audit {
@@ -1176,6 +1179,30 @@
             font-style: italic;
             text-align: center;
         }
+
+        .filter-btn {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            background: white;
+            color: #64748b;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn.active {
+            background: #0ea5e9;
+            color: white;
+            border: none;
+        }
+
+        .filter-btn:hover:not(.active) {
+            background: #f8fafc;
+            border-color: #cbd5e1;
+        }
     </style>
 </head>
 <body>
@@ -1206,6 +1233,10 @@
 
                 <button class="main-action-btn" onclick="navigateToAccess()">
                     Kelola Izin Akses Data
+                </button>
+
+                <button class="main-action-btn" onclick="navigateToAudit()" style="background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%); margin-top: 16px;">
+                    📋 Lihat Log Audit Lengkap
                 </button>
             </div>
 
@@ -1334,7 +1365,7 @@
             </div>
 
             <div class="access-cards">
-                <div class="access-card emergency">
+                <div class="access-card emergency" data-institution="ugd-harapan">
                     <div class="access-header">
                         <div class="institution-name">UGD RSUD Harapan Bunda</div>
                         <div class="access-status emergency-status">Akses Aktif (Darurat)</div>
@@ -1349,7 +1380,7 @@
                     </div>
                 </div>
 
-                <div class="access-card">
+                <div class="access-card" data-institution="klinik-ahmad">
                     <div class="access-header">
                         <div class="institution-name">Klinik Dr. Ahmad</div>
                         <div class="access-status inactive-status">Tidak Ada Izin Aktif</div>
@@ -1363,7 +1394,7 @@
                     </div>
                 </div>
 
-                <div class="access-card pending">
+                <div class="access-card pending" data-institution="lab-kimiafarma">
                     <div class="access-header">
                         <div class="institution-name">Laboratorium Kimia Farma</div>
                         <div class="access-status pending-status">Menunggu Persetujuan</div>
@@ -1378,7 +1409,7 @@
                     </div>
                 </div>
 
-                <div class="access-card">
+                <div class="access-card" data-institution="apotek-sehat">
                     <div class="access-header">
                         <div class="institution-name">Apotek Sehat Sentosa</div>
                         <div class="access-status inactive-status">Tidak Ada Izin Aktif</div>
@@ -1419,45 +1450,74 @@
                         Terima notifikasi setiap kali ada yang mengakses data kesehatan Anda.
                     </div>
                 </div>
+
+                <button class="main-action-btn" onclick="navigateToAudit()" style="background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%); margin-top: 24px;">
+                    📋 Lihat Log Audit Blockchain
+                </button>
             </div>
         </div>
 
         <div class="main-content" id="audit-content" style="display: none;">
             <div class="page-header">
-                <h1 class="page-title">Log Aktivitas Data</h1>
-                <p class="page-subtitle">Semua aktivitas data Anda tercatat. Blockchain menjamin tidak ada akses tersembunyi.</p>
+                <h1 class="page-title">Log Audit Blockchain</h1>
+                <p class="page-subtitle">Transparansi penuh: Semua aktivitas data Anda tercatat dan terverifikasi blockchain.</p>
+            </div>
+
+            <div class="summary-card" style="margin-bottom: 24px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                    <div>
+                        <div style="font-size: 18px; font-weight: 600; color: #16a34a; margin-bottom: 4px;">🔒 Keamanan Blockchain</div>
+                        <div style="font-size: 14px; color: #64748b;">256 transaksi terverifikasi • 0 pelanggaran</div>
+                    </div>
+                    <div style="text-align: right;">
+                        <div style="font-size: 12px; color: #64748b; margin-bottom: 2px;">Hash Blok Terakhir:</div>
+                        <div style="font-size: 10px; color: #16a34a; font-family: monospace;">0x7f9a2b8c...d4e5f6g7</div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 8px; margin-bottom: 24px; flex-wrap: wrap;">
+                <button class="filter-btn active" onclick="filterAudit('all')">Semua</button>
+                <button class="filter-btn" onclick="filterAudit('akses')">Akses Data</button>
+                <button class="filter-btn" onclick="filterAudit('darurat')">Darurat</button>
+                <button class="filter-btn" onclick="filterAudit('izin')">Izin</button>
+                <button class="filter-btn" onclick="filterAudit('medis')">Data Medis</button>
             </div>
 
             <div class="audit-list">
-                <div class="audit-entry emergency">
+                <div class="audit-entry emergency" data-category="darurat akses">
                     <div class="audit-icon">
                         <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/>
+                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
                         </svg>
                     </div>
                     <div class="audit-content">
                         <div class="audit-action">Akses Data Darurat (Alergi)</div>
-                        <div class="audit-details">oleh Dr. Sinta P. dari RS Medika Utama</div>
+                        <div class="audit-details">oleh Dr. Sinta P. dari RS Medika Utama • Hash: 0xa1b2c3d4...</div>
                         <div class="audit-timestamp">15 Oktober 2025, 21:15 WIB</div>
                     </div>
-                    <div class="audit-status emergency-audit">Darurat</div>
+                    <div class="audit-status emergency-audit">
+                        ✓ Verified
+                    </div>
                 </div>
 
-                <div class="audit-entry success">
+                <div class="audit-entry success" data-category="medis">
                     <div class="audit-icon">
                         <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 616 0z" clip-rule="evenodd"/>
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
                         </svg>
                     </div>
                     <div class="audit-content">
                         <div class="audit-action">Data Baru Dicatat</div>
-                        <div class="audit-details">Diagnosis: Angina Pektoris</div>
+                        <div class="audit-details">Diagnosis: Angina Pektoris • Hash: 0xb2c3d4e5...</div>
                         <div class="audit-timestamp">15 Oktober 2025, 19:30 WIB</div>
                     </div>
-                    <div class="audit-status success-audit">Berhasil</div>
+                    <div class="audit-status success-audit">
+                        ✓ Verified
+                    </div>
                 </div>
 
-                <div class="audit-entry">
+                <div class="audit-entry" data-category="akses">
                     <div class="audit-icon">
                         <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20">
                             <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 616 0z" clip-rule="evenodd"/>
@@ -1465,41 +1525,47 @@
                     </div>
                     <div class="audit-content">
                         <div class="audit-action">Akses Data Medis</div>
-                        <div class="audit-details">oleh Dr. Budi S. dari RSUD Maju Jaya</div>
+                        <div class="audit-details">oleh Dr. Budi S. dari RSUD Maju Jaya • Hash: 0xc3d4e5f6...</div>
                         <div class="audit-timestamp">15 Oktober 2025, 14:30 WIB</div>
                     </div>
-                    <div class="audit-status normal-audit">Normal</div>
+                    <div class="audit-status normal-audit">
+                        ✓ Verified
+                    </div>
                 </div>
 
-                <div class="audit-entry">
+                <div class="audit-entry" data-category="izin">
                     <div class="audit-icon">
                         <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 616 0z" clip-rule="evenodd"/>
+                            <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z"/>
                         </svg>
                     </div>
                     <div class="audit-content">
                         <div class="audit-action">Izin Akses Diberikan</div>
-                        <div class="audit-details">kepada UGD RSUD Harapan Bunda</div>
+                        <div class="audit-details">kepada UGD RSUD Harapan Bunda • Hash: 0xd4e5f6g7...</div>
                         <div class="audit-timestamp">15 Oktober 2025, 14:30 WIB</div>
                     </div>
-                    <div class="audit-status normal-audit">Normal</div>
+                    <div class="audit-status normal-audit">
+                        ✓ Verified
+                    </div>
                 </div>
 
-                <div class="audit-entry success">
+                <div class="audit-entry success" data-category="medis">
                     <div class="audit-icon">
                         <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 616 0z" clip-rule="evenodd"/>
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
                         </svg>
                     </div>
                     <div class="audit-content">
                         <div class="audit-action">Resep Digital Dibuat</div>
-                        <div class="audit-details">oleh Dr. Budi S. dari RSUD Maju Jaya</div>
+                        <div class="audit-details">oleh Dr. Budi S. dari RSUD Maju Jaya • Hash: 0xe5f6g7h8...</div>
                         <div class="audit-timestamp">15 Oktober 2025, 14:25 WIB</div>
                     </div>
-                    <div class="audit-status success-audit">Berhasil</div>
+                    <div class="audit-status success-audit">
+                        ✓ Verified
+                    </div>
                 </div>
 
-                <div class="audit-entry">
+                <div class="audit-entry" data-category="akses">
                     <div class="audit-icon">
                         <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20">
                             <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 616 0z" clip-rule="evenodd"/>
@@ -1507,38 +1573,44 @@
                     </div>
                     <div class="audit-content">
                         <div class="audit-action">Akses Data Medis</div>
-                        <div class="audit-details">oleh Dr. Ahmad dari Klinik Sehat Prima</div>
+                        <div class="audit-details">oleh Dr. Ahmad dari Klinik Sehat Prima • Hash: 0xf6g7h8i9...</div>
                         <div class="audit-timestamp">28 September 2025, 10:15 WIB</div>
                     </div>
-                    <div class="audit-status normal-audit">Normal</div>
+                    <div class="audit-status normal-audit">
+                        ✓ Verified
+                    </div>
                 </div>
 
-                <div class="audit-entry success">
+                <div class="audit-entry success" data-category="medis">
                     <div class="audit-icon">
                         <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 616 0z" clip-rule="evenodd"/>
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
                         </svg>
                     </div>
                     <div class="audit-content">
                         <div class="audit-action">Data Baru Dicatat</div>
-                        <div class="audit-details">Diagnosis: Hipertensi Ringan</div>
+                        <div class="audit-details">Diagnosis: Hipertensi Ringan • Hash: 0xg7h8i9j0...</div>
                         <div class="audit-timestamp">28 September 2025, 10:00 WIB</div>
                     </div>
-                    <div class="audit-status success-audit">Berhasil</div>
+                    <div class="audit-status success-audit">
+                        ✓ Verified
+                    </div>
                 </div>
 
-                <div class="audit-entry">
+                <div class="audit-entry" data-category="izin">
                     <div class="audit-icon">
                         <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 616 0z" clip-rule="evenodd"/>
+                            <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z"/>
                         </svg>
                     </div>
                     <div class="audit-content">
                         <div class="audit-action">Izin Akses Diberikan</div>
-                        <div class="audit-details">kepada Klinik Sehat Prima</div>
+                        <div class="audit-details">kepada Klinik Sehat Prima • Hash: 0xh8i9j0k1...</div>
                         <div class="audit-timestamp">28 September 2025, 09:45 WIB</div>
                     </div>
-                    <div class="audit-status normal-audit">Normal</div>
+                    <div class="audit-status normal-audit">
+                        ✓ Verified
+                    </div>
                 </div>
             </div>
         </div>
@@ -1550,7 +1622,7 @@
 
             <div class="privacy-banner">
                 <svg class="privacy-icon" fill="currentColor" viewBox="0 0 20 20">
-                    <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/>
+                    <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 616 0z" clip-rule="evenodd"/>
                 </svg>
                 <div class="privacy-text">Privasi Terjamin: Analisis dilakukan di perangkat Anda.</div>
             </div>
@@ -1987,30 +2059,164 @@
 
         function revokeAccess(institutionId) {
             if (confirm('Apakah Anda yakin ingin mencabut izin akses?')) {
-                alert(`Izin akses untuk ${institutionId} telah dicabut`);
+                const card = document.querySelector(`[data-institution="${institutionId}"]`);
+                if (card) {
+                    // Update status
+                    const statusElement = card.querySelector('.access-status');
+                    statusElement.textContent = 'Izin Akses Telah Berakhir';
+                    statusElement.className = 'access-status inactive-status';
+                    
+                    // Update card style - remove emergency class
+                    card.className = 'access-card';
+                    
+                    // Update info
+                    const infoDiv = card.querySelector('.access-info');
+                    const now = new Date();
+                    const formattedDate = now.toLocaleDateString('id-ID', {day: '2-digit', month: 'short', year: 'numeric'});
+                    const formattedTime = now.toLocaleTimeString('id-ID', {hour: '2-digit', minute: '2-digit'});
+                    
+                    infoDiv.innerHTML = `
+                        <div class="access-detail">Izin dicabut: ${formattedDate}, ${formattedTime}</div>
+                        <div class="access-detail">Status: Tidak ada akses aktif</div>
+                    `;
+                    
+                    // Update actions
+                    const actionsDiv = card.querySelector('.access-actions');
+                    actionsDiv.innerHTML = `
+                        <button class="grant-btn" onclick="grantTemporaryAccess('${institutionId}')">Berikan Izin Sementara</button>
+                    `;
+                }
+                alert(`Izin akses untuk ${getInstitutionName(institutionId)} telah dicabut`);
             }
         }
 
         function viewAccessDetail(institutionId) {
-            alert(`Menampilkan detail akses untuk ${institutionId}...`);
+            alert(`Menampilkan detail akses untuk ${getInstitutionName(institutionId)}...`);
         }
 
         function grantTemporaryAccess(institutionId) {
             if (confirm('Berikan izin akses sementara selama 24 jam?')) {
-                alert(`Izin sementara telah diberikan kepada ${institutionId}`);
+                const card = document.querySelector(`[data-institution="${institutionId}"]`);
+                if (card) {
+                    // Update status to show 24 hour access
+                    const statusElement = card.querySelector('.access-status');
+                    statusElement.textContent = 'Akses Aktif (24 Jam)';
+                    statusElement.className = 'access-status emergency-status';
+                    
+                    // Update card style to emergency (green)
+                    card.className = 'access-card emergency';
+                    
+                    // Update info with countdown
+                    const infoDiv = card.querySelector('.access-info');
+                    const now = new Date();
+                    const expiry = new Date(now.getTime() + 24 * 60 * 60 * 1000); // 24 hours
+                    
+                    const formattedDateNow = now.toLocaleDateString('id-ID', {day: '2-digit', month: 'short', year: 'numeric'});
+                    const formattedTimeNow = now.toLocaleTimeString('id-ID', {hour: '2-digit', minute: '2-digit'});
+                    const formattedDateExpiry = expiry.toLocaleDateString('id-ID', {day: '2-digit', month: 'short', year: 'numeric'});
+                    const formattedTimeExpiry = expiry.toLocaleTimeString('id-ID', {hour: '2-digit', minute: '2-digit'});
+                    
+                    infoDiv.innerHTML = `
+                        <div class="access-detail">Akses diberikan: ${formattedDateNow}, ${formattedTimeNow}</div>
+                        <div class="access-detail">Berlaku hingga: ${formattedDateExpiry}, ${formattedTimeExpiry}</div>
+                    `;
+                    
+                    // Update actions to show Cabut Izin and Lihat Detail
+                    const actionsDiv = card.querySelector('.access-actions');
+                    actionsDiv.innerHTML = `
+                        <button class="revoke-btn" onclick="revokeAccess('${institutionId}')">Cabut Izin</button>
+                        <button class="detail-access-btn" onclick="viewAccessDetail('${institutionId}')">Lihat Detail</button>
+                    `;
+                    
+                    // Visual feedback - add a brief highlight effect
+                    card.style.transform = 'scale(1.02)';
+                    setTimeout(() => {
+                        card.style.transform = 'scale(1)';
+                    }, 200);
+                }
+                alert(`Izin sementara 24 jam telah diberikan kepada ${getInstitutionName(institutionId)}`);
             }
         }
 
         function approveAccess(institutionId) {
             if (confirm('Setujui permintaan akses ini?')) {
-                alert(`Permintaan akses dari ${institutionId} telah disetujui`);
+                const card = document.querySelector(`[data-institution="${institutionId}"]`);
+                if (card) {
+                    // Update status
+                    const statusElement = card.querySelector('.access-status');
+                    statusElement.textContent = 'Akses Aktif';
+                    statusElement.className = 'access-status emergency-status';
+                    
+                    // Update card style to green (emergency style)
+                    card.className = 'access-card emergency';
+                    
+                    // Update info
+                    const infoDiv = card.querySelector('.access-info');
+                    const now = new Date();
+                    const expiry = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000); // 7 days
+                    
+                    const formattedDateNow = now.toLocaleDateString('id-ID', {day: '2-digit', month: 'short', year: 'numeric'});
+                    const formattedTimeNow = now.toLocaleTimeString('id-ID', {hour: '2-digit', minute: '2-digit'});
+                    const formattedDateExpiry = expiry.toLocaleDateString('id-ID', {day: '2-digit', month: 'short', year: 'numeric'});
+                    const formattedTimeExpiry = expiry.toLocaleTimeString('id-ID', {hour: '2-digit', minute: '2-digit'});
+                    
+                    infoDiv.innerHTML = `
+                        <div class="access-detail">Akses diberikan: ${formattedDateNow}, ${formattedTimeNow}</div>
+                        <div class="access-detail">Berlaku hingga: ${formattedDateExpiry}, ${formattedTimeExpiry}</div>
+                    `;
+                    
+                    // Update actions - change to Cabut Izin and Lihat Detail
+                    const actionsDiv = card.querySelector('.access-actions');
+                    actionsDiv.innerHTML = `
+                        <button class="revoke-btn" onclick="revokeAccess('${institutionId}')">Cabut Izin</button>
+                        <button class="detail-access-btn" onclick="viewAccessDetail('${institutionId}')">Lihat Detail</button>
+                    `;
+                }
+                alert(`Permintaan akses dari ${getInstitutionName(institutionId)} telah disetujui untuk 7 hari`);
             }
         }
 
         function rejectAccess(institutionId) {
             if (confirm('Tolak permintaan akses ini?')) {
-                alert(`Permintaan akses dari ${institutionId} telah ditolak`);
+                const card = document.querySelector(`[data-institution="${institutionId}"]`);
+                if (card) {
+                    // Update status
+                    const statusElement = card.querySelector('.access-status');
+                    statusElement.textContent = 'Akses Ditolak';
+                    statusElement.className = 'access-status inactive-status';
+                    
+                    // Update card style - remove pending class
+                    card.className = 'access-card';
+                    
+                    // Update info with rejection timestamp
+                    const infoDiv = card.querySelector('.access-info');
+                    const now = new Date();
+                    const formattedDate = now.toLocaleDateString('id-ID', {day: '2-digit', month: 'short', year: 'numeric'});
+                    const formattedTime = now.toLocaleTimeString('id-ID', {hour: '2-digit', minute: '2-digit'});
+                    
+                    infoDiv.innerHTML = `
+                        <div class="access-detail">Permintaan ditolak: ${formattedDate}, ${formattedTime}</div>
+                        <div class="access-detail">Status: Akses tidak diberikan</div>
+                    `;
+                    
+                    // Update actions - change to Berikan Izin Sementara
+                    const actionsDiv = card.querySelector('.access-actions');
+                    actionsDiv.innerHTML = `
+                        <button class="grant-btn" onclick="grantTemporaryAccess('${institutionId}')">Berikan Izin Sementara</button>
+                    `;
+                }
+                alert(`Permintaan akses dari ${getInstitutionName(institutionId)} telah ditolak`);
             }
+        }
+
+        function getInstitutionName(institutionId) {
+            const names = {
+                'ugd-harapan': 'UGD RSUD Harapan Bunda',
+                'klinik-ahmad': 'Klinik Dr. Ahmad',
+                'lab-kimiafarma': 'Laboratorium Kimia Farma',
+                'apotek-sehat': 'Apotek Sehat Sentosa'
+            };
+            return names[institutionId] || institutionId;
         }
 
         function toggleEmergencyAccess() {
@@ -2073,7 +2279,12 @@
             'obat': 'Obat yang sedang Anda konsumsi: Isosorbide dinitrate 5mg 3x1, Atorvastatin 20mg 1x1. Jangan lupa minum obat sesuai jadwal.',
             'tekanan darah': 'Tekanan darah terakhir: 150/90 mmHg (28 Sep 2025). Ini termasuk hipertensi ringan. Lanjutkan pengobatan dan kontrol rutin.',
             'jantung': 'Berdasarkan diagnosis terakhir (Angina Pektoris), Anda disarankan kontrol rutin setiap 2 minggu dan hindari aktivitas berat.',
-            'default': 'Maaf, saya tidak memahami pertanyaan Anda. Coba tanyakan tentang alergi, vaksin, obat, tekanan darah, atau kondisi jantung Anda.'
+            'riwayat medis': 'Riwayat medis 1 bulan terakhir:\n\n• 15 Okt 2025: Angina Pektoris di RSUD Maju Jaya\n• 28 Sep 2025: Hipertensi Ringan di Klinik Sehat Prima\n\nTrend: Ada peningkatan masalah kardiovaskular. Diperlukan monitoring ketat.',
+            'riwayat 1 bulan': 'Dalam 1 bulan terakhir, Anda memiliki 2 kunjungan medis:\n\n1. RSUD Maju Jaya (15 Okt): Diagnosis Angina Pektoris, obat jantung diresepkan\n2. Klinik Sehat Prima (28 Sep): Hipertensi ringan terdeteksi\n\nPola: Masalah jantung dan tekanan darah saling terkait.',
+            'rekomendasi': 'Rekomendasi kesehatan untuk Anda:\n\n🏃‍♂️ Olahraga ringan 30 menit/hari (jalan kaki, berenang)\n🥗 Diet rendah garam dan lemak jenuh\n💊 Konsumsi obat teratur sesuai jadwal\n📅 Kontrol rutin setiap 2 minggu\n🚭 Hindari rokok dan alkohol\n😴 Tidur cukup 7-8 jam/malam',
+            'rekomendasi kedepan': 'Berdasarkan kondisi Anda saat ini, berikut rekomendasi jangka panjang:\n\n📊 Monitoring: Cek tekanan darah harian, EKG rutin 3 bulan sekali\n🍎 Nutrisi: Konsultasi ahli gizi untuk diet jantung sehat\n💪 Aktivitas: Program rehabilitasi jantung bertahap\n🧘 Mental: Kelola stress dengan meditasi/yoga\n👨‍⚕️ Follow-up: Konsultasi kardiologi setiap 3 bulan',
+            'kondisi saya': 'Ringkasan kondisi kesehatan Anda:\n\n❤️ Jantung: Angina Pektoris (perlu monitoring)\n🩸 Tekanan Darah: 150/90 mmHg (hipertensi ringan)\n💊 Obat Aktif: 2 jenis (jantung & kolesterol)\n⚠️ Alergi: Penisilin, Kacang\n📈 Risiko: Penyakit jantung 8% (rendah tapi perlu waspada)',
+            'default': 'Maaf, saya tidak memahami pertanyaan Anda. Coba tanyakan tentang:\n• "riwayat medis 1 bulan"\n• "rekomendasi untuk saya"\n• "kondisi kesehatan saya"\n• "alergi", "vaksin", "obat"\n• "tekanan darah", "jantung"'
         };
 
         function sendChatMessage() {
@@ -2118,7 +2329,10 @@
             
             const bubbleDiv = document.createElement('div');
             bubbleDiv.className = `message-bubble ${sender}-bubble`;
-            bubbleDiv.textContent = message;
+            
+            // Format message with line breaks and preserve formatting
+            const formattedMessage = message.replace(/\n/g, '<br>');
+            bubbleDiv.innerHTML = formattedMessage;
             
             messageDiv.appendChild(avatarDiv);
             messageDiv.appendChild(bubbleDiv);
@@ -2138,6 +2352,38 @@
             
             return aiResponses['default'];
         }
+
+        // Audit filter functionality
+        function filterAudit(category) {
+            // Update active filter button
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            filterButtons.forEach(btn => {
+                btn.classList.remove('active');
+                btn.style.background = 'white';
+                btn.style.color = '#64748b';
+                btn.style.border = '1px solid #e2e8f0';
+            });
+            
+            event.target.classList.add('active');
+            event.target.style.background = '#0ea5e9';
+            event.target.style.color = 'white';
+            event.target.style.border = 'none';
+
+            // Filter audit entries
+            const auditEntries = document.querySelectorAll('.audit-entry');
+            auditEntries.forEach(entry => {
+                if (category === 'all') {
+                    entry.style.display = 'flex';
+                } else {
+                    const entryCategory = entry.getAttribute('data-category');
+                    if (entryCategory && entryCategory.includes(category)) {
+                        entry.style.display = 'flex';
+                    } else {
+                        entry.style.display = 'none';
+                    }
+                }
+            });
+        }
     </script>
-<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'988548c72340d176',t:'MTc1OTQxOTQ4MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98cdfb0ac7f4fdc5',t:'MTc2MDE4MTc1Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
